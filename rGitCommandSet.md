@@ -60,3 +60,18 @@ git push origin --delete master # Delete remote branch
 ```bash
 git fetch --prune               # Remove stale remote references
 ```
+
+### List all class
+
+```powershell
+Get-ChildItem .\src\main\java -Recurse -Filter *.java |
+Select-Object FullName          # Remove stale remote references
+```
+
+### Show the content of a class
+
+```powershell
+Get-Content .\src\main\java\com\policyManagement\greyApp\service\PolicyService.java
+```
+
+ps.: include aula class to investigation the code by powershell; arquitetural flow; and miss class and dependencies

@@ -35,10 +35,11 @@ public class Policy {
     @Enumerated(EnumType.STRING)
     private PolicyStatus policyStatus;
 
-//    //relation
-//    @ManyToOne
-//    @JoinColumn(name = "customerID")
-//    private Customer customer;
+/**JPArelation */
+
+    @ManyToOne
+    @JoinColumn(name = "customer_id", nullable = false)
+    private Customer customer;
 
 
 

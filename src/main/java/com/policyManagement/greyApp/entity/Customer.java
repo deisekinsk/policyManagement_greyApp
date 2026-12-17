@@ -29,17 +29,11 @@ public class Customer {
     @Column
     private LocalDateTime registerDate;
 
-//    //data relation
-//    @OneToMany(
-//            mappedBy = "customer",
-//            cascade = CascadeType.ALL
-//    )
-//    private List<Policy> policyList;
-//
-//    @OneToOne(
-//            mappedBy = "customer",
-//            cascade = CascadeType.ALL
-//    )
-//    private PhysicalAddress physicalAddress;
+/**inverse JPA relationship*/
+    @OneToMany(mappedBy = "customer")
+    private List<Policy> policyList;
+
+    @OneToOne(mappedBy = "customer")
+    private PhysicalAddress physicalAddress;
 
 }

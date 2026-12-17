@@ -26,7 +26,7 @@ public class PhysicalAddress {
     private String state;
     private String country;
 
-//    @OneToOne
-//    @JoinColumn(name = "customerID")
-//    private Customer customer;
+    @OneToOne
+    @JoinColumn(name = "customer_id", unique = true)
+    private Customer customer;
 }

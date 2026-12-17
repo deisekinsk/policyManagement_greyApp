@@ -50,3 +50,19 @@ PremiumCalculationStrategy
         ↓
 PolicyRepository
 ```
+### Expected flow diagram
+
+Mapper convert the object of RequestDTO to Policy; and to Policy to ResponseDTO.
+![expected-flow-diagram.png](target/classes/static/expected-flow-diagram.png)
+
+### Mantain Integrity flow diagram
+
+![mantain-integrit-flow.png](target/classes/static/mantain-integrit-flow.png)
+
+### Verify Customer flow
+
+![verify-flow-customer.png](target/classes/static/verify-flow-customer.png)
+
+### JPA relationship
+
+![JPA_relationship.png](target/classes/static/JPA_relationship.png)
