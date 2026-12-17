@@ -74,4 +74,52 @@ Select-Object FullName          # Remove stale remote references
 Get-Content .\src\main\java\com\policyManagement\greyApp\service\PolicyService.java
 ```
 
+### Show the content of a class
+
+```powershell
+$files = @(
+    "CustomerRequestDTO.java",
+    "CustomerResponseDTO.java",
+    "PhysicalAddressDTO.java"
+)
+
+foreach ($file in $files) {
+    Write-Host "`n========== $file ==========" -ForegroundColor Cyan
+    Get-Content ".\src\main\java\com\policyManagement\greyApp\dto\$file"
+}
+```
+
+### Create class files in package
+
+```powershell
+$path = ".\src\main\java\com\policyManagement\greyApp\mapper"
+
+New-Item -ItemType Directory -Force -Path $path
+
+@"
+package com.policyManagement.greyApp.mapper;
+
+public class PhysicalAddressMapper {
+
+}
+"@ | Set-Content "$path\PhysicalAddressMapper.java"
+
+@"
+package com.policyManagement.greyApp.mapper;
+
+public class CustomerMapper {
+
+}
+"@ | Set-Content "$path\CustomerMapper.java"
+
+@"
+package com.policyManagement.greyApp.mapper;
+
+public class PolicyMapper {
+
+}
+"@ | Set-Content "$path\PolicyMapper.java"
+```
+
+
 ps.: include aula class to investigation the code by powershell; arquitetural flow; and miss class and dependencies

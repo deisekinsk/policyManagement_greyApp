@@ -33,7 +33,12 @@ public class Customer {
     @OneToMany(mappedBy = "customer")
     private List<Policy> policyList;
 
-    @OneToOne(mappedBy = "customer")
+    @OneToOne(
+            mappedBy = "customer",
+            cascade = CascadeType.ALL,
+            orphanRemoval = true
+
+    )
     private PhysicalAddress physicalAddress;
 
 }
