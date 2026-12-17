@@ -17,4 +17,15 @@ public class PhysicalAddressMapper {
                  .country(dto.getCountry())
                  .build();
      }
+
+    public static PhysicalAddressDTO toDTO(PhysicalAddress address) {
+         return new PhysicalAddressDTO(
+                 address.getStreetName(),
+                 address.getNumber(),
+                 address.getCity(),
+                 address.getState(),
+                 address.getCountry()
+
+         );
+    }
 }
