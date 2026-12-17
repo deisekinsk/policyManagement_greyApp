@@ -1,6 +1,14 @@
 package com.policyManagement.greyApp.dto;
 
+import lombok.*;
+
 import java.time.LocalDateTime;
+
+@Getter
+@Setter
+@Builder
+@AllArgsConstructor
+@NoArgsConstructor
 
 public class CustomerResponseDTO {
     private String name;
@@ -8,6 +16,6 @@ public class CustomerResponseDTO {
     private String email;
     private LocalDateTime registerDate;
 
-    private PhysicalAddressDTO physicalAddressDTOaddressDTO;
+    private PhysicalAddressDTO physicalAddressDTO;
 
 }
