@@ -8,11 +8,13 @@ import com.policyManagement.greyApp.entity.Customer;
 
 public class PolicyMapper {
 
-    public static Policy toEntity(PolicyRequestDTO dto) {
+    public static Policy toEntity(
+            PolicyRequestDTO dto,
+            Customer customer) {
 
-        Customer customer = CustomerMapper.toEntity(
-                dto.getCustomerRequestDTO()
-        );
+//        Customer customer = CustomerMapper.toEntity(
+//                dto.getCustomerRequestDTO()
+//        );
 
         return Policy.builder()
                 .policyNumber(dto.getPolicyNumber())
@@ -30,6 +32,7 @@ public class PolicyMapper {
 
         return PolicyResponseDTO.builder()
                 .policyNumber(policy.getPolicyNumber())
+                .policyID(policy.getPolicyID())
                 .policyValue(policy.getPolicyValue())
                 .policyAward(policy.getPolicyAward())
                 .effectiveDate(policy.getEffectiveDate())

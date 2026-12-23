@@ -7,6 +7,7 @@ import lombok.*;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
+import java.util.UUID;
 
 @Getter
 @Setter
@@ -15,6 +16,7 @@ import java.time.LocalDate;
 @NoArgsConstructor
 public class PolicyResponseDTO {
     private String policyNumber;
+    private UUID policyID;
     private BigDecimal policyValue;
     private BigDecimal policyAward;
     private LocalDate effectiveDate;

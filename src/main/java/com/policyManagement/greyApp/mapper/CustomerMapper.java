@@ -12,13 +12,17 @@ public class CustomerMapper  {
                 dto.getAddressRequestDTO()
         );
 
-        return Customer.builder()
+        Customer customer = Customer.builder()
                 .name(dto.getName())
                 .idCardNumber(dto.getIdCardNumber())
                 .email(dto.getEmail())
                 .registerDate(dto.getRegisterDate())
                 .physicalAddress(address)
                 .build();
+
+        address.setCustomer(customer);
+
+        return customer;
     }
 
     public static CustomerResponseDTO toDTO(Customer customer){

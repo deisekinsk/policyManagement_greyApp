@@ -1,6 +1,5 @@
 package com.policyManagement.greyApp.service;
 
-import com.policyManagement.greyApp.dto.CustomerRequestDTO;
 import com.policyManagement.greyApp.dto.PolicyRequestDTO;
 import com.policyManagement.greyApp.dto.PolicyResponseDTO;
 import com.policyManagement.greyApp.entity.Customer;
@@ -11,8 +10,9 @@ import com.policyManagement.greyApp.repository.CustomerRepository;
 import com.policyManagement.greyApp.repository.PolicyRepository;
 import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
-import org.springframework.stereotype.Component;
 import org.springframework.stereotype.Service;
+import java.util.List;
+import java.util.UUID;
 
 @Service
 @RequiredArgsConstructor
@@ -40,11 +40,10 @@ public class PolicyService {
         //local variable save
         Customer savedCustomer = customerRepository.save(customer);
 
-        //local variable DTO to entity
-        Policy policy = PolicyMapper.toEntity(policyRequestDTO);
-
-        //Set
-        policy.setCustomer(savedCustomer);
+        Policy policy = PolicyMapper.toEntity(
+          policyRequestDTO,
+          savedCustomer
+        );
 
         //saved
         Policy saved = policyRepository.save(policy);
@@ -53,5 +52,59 @@ public class PolicyService {
 
     }
 
+    public  List<PolicyResponseDTO> getAllPolicies(){
+        return policyRepository.findAll()
+                .stream()
+                .map(PolicyMapper::toDTO)
+                .toList();
+    }
 
+    public PolicyResponseDTO getPolicyById(UUID policyID){
+        Policy policy = policyRepository.findById(policyID)
+        .orElseThrow(() -> new IllegalArgumentException(
+                "Policy not found | 404 erro" + policyID
+        ));
+
+        return PolicyMapper.toDTO(policy);
+    }
+
+    @Transactional
+    public PolicyResponseDTO updatePolicy(
+            UUID policyID,
+            PolicyRequestDTO policyRequestDTO
+    ) {
+        Policy existingPolicy = policyRepository.findById(policyID)
+                .orElseThrow(() -> new IllegalArgumentException(
+                        "Policy not found | 404:error Not found" + policyID
+                ));
+
+        if (!existingPolicy.getPolicyNumber().equals(
+                policyRequestDTO.getPolicyNumber())
+                && policyRepository.existsByPolicyNumber(
+                policyRequestDTO.getPolicyNumber())) {
+
+            throw new IllegalArgumentException(
+                    "Policy already exist | 409:error  Conflict"
+            );
+        }
+
+        existingPolicy.setPolicyNumber(
+                policyRequestDTO.getPolicyNumber());
+        existingPolicy.setPolicyValue(
+                policyRequestDTO.getPolicyValue());
+        existingPolicy.setPolicyAward(
+                policyRequestDTO.getPolicyAward());
+        existingPolicy.setEffectiveDate(
+                policyRequestDTO.getEffectiveDate());
+        existingPolicy.setExpiryDate(
+                policyRequestDTO.getExpiryDate());
+        existingPolicy.setPolicyType(
+                policyRequestDTO.getPolicyType());
+        existingPolicy.setPolicyStatus(
+                policyRequestDTO.getPolicyStatus());
+
+        Policy updatePolicy = policyRepository.save(existingPolicy);
+
+        return PolicyMapper.toDTO(updatePolicy);
+    }
 }
