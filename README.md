@@ -5,68 +5,111 @@
 
 <img src="src/main/resources/static/greyAppData.png" width="450">
 
-```text
+The GreyApp – Policy Management system follows the business workflow below:
 
-Project design patterns
-=======
-│
-├── creational
-│   ├── builder  | Complex object construction |
-│   ├── factory | Insurance object creation |
-│   └── singleton
-│
-├── structural
-│   ├── adapter  | External service integration |
-│   └── facade  | Simplifies policy issuance workflow |
-│
-├── behavioral
-│   ├── strategy | Premium calculation algorithms |
-│   ├── observer | Event notification mechanism |
-│   └── chain-of-responsibility | Validation pipeline |
-│
-└── refactoring
-```
-| Packages   | Responsibility | 
-|------------|---------------|
-| controller | Handles REST API requests |
-| service    | Contains business logic |
-| repository | Database access layer |
-| entity     | Domain and JPA entities |
-| dto        | Request and response objects |
-| exception  | Custom exception handling |
+1. **Customer Registration**
+    - Register customer information.
+    - Store personal details and physical address.
+
+2. **Policy Creation**
+    - Create an insurance policy associated with a registered customer.
+    - Define policy number, premium value, coverage amount, effective date, expiry date, type, and status.
+
+3. **Installment Generation**
+    - Generate installments based on the policy premium.
+    - Define installment amounts and due dates.
+
+4. **Invoice Generation**
+    - Generate an invoice for each installment.
+    - Define invoice number, payment amount, and due date.
+
+5. **Payment Processing**
+    - Register payments associated with invoices.
+    - Store payment dates, amounts, and transaction information.
+
+6. **Payment Status Update**
+    - Update invoice and installment statuses according to payment records.
+
+7. **Policy Status Management**
+    - Manage the policy lifecycle based on its effective dates and business rules.
+
+## CRUD – Policy Management
+
+| Operation | HTTP Method | Endpoint | Status |
+|:---|:---:|:---|:---:|
+| **Create** | `POST` | `/policies` | ✅ Tested |
+| **Read All** | `GET` | `/policies` | ✅ Tested |
+| **Read by ID** | `GET` | `/policies/{policyID}` | ✅ Tested |
+| **Update** | `PUT` | `/policies/{policyID}` | ✅ Tested |
+| **Delete** | `DELETE` | `/policies/{policyID}` | ✅ Tested |
 
 ## Main Application Flow
 
+### Policy Creation Flow
+
 ```text
 PolicyController
-        ↓
+       |
+       v
 PolicyService
-        ↓
-PolicyIssuanceFacade
-        ↓
-CPFValidator
-        ↓
-PremiumCalculationStrategy
-        ↓
-PolicyRepository
+       |
+       +----> PolicyRepository
+       |          |
+       |          +----> Check duplicate policy number
+       |
+       +----> CustomerMapper
+       |          |
+       |          v
+       |      CustomerRepository
+       |
+       +----> PolicyMapper
+       |          |
+       |          v
+       |      PolicyRepository
+       |
+       v
+PolicyResponseDTO
 ```
-### Expected flow diagram
 
-Mapper convert the object of RequestDTO to Policy; and to Policy to ResponseDTO.
-![expected-flow-diagram.png.png](src/main/resources/static/expected-flow-diagram.png)
+### Policy CRUD Architecture
 
-### Mantain Integrity flow diagram
+```text
+Client (Postman)
+       |
+       v
+PolicyController
+       |
+       v
+PolicyService
+       |
+       +----> PolicyRepository
+       |
+       +----> PolicyMapper
+       |
+       +----> CustomerRepository
+       |
+       +----> CustomerMapper
+       |
+       v
+PolicyResponseDTO
+```
 
-![mantain-integrit-flow.png.png](src/main/resources/static/mantain-integrit-flow.png)
+## Implemented Components
 
-### Verify Customer flow
+| Layer | Component | Responsibility |
+|:---|:---|:---|
+| Controller | `PolicyController` | Exposes REST endpoints |
+| Service | `PolicyService` | Implements business operations |
+| Repository | `PolicyRepository` | Policy persistence and queries |
+| Repository | `CustomerRepository` | Customer persistence |
+| Mapper | `PolicyMapper` | Converts Policy entities and DTOs |
+| Mapper | `CustomerMapper` | Converts Customer entities and DTOs |
+| Mapper | `PhysicalAddressMapper` | Converts PhysicalAddress entities and DTOs |
+| DTO | `PolicyRequestDTO` | Receives policy data |
+| DTO | `PolicyResponseDTO` | Returns policy data |
+| Entity | `Policy` | Represents policy data |
+| Entity | `Customer` | Represents customer data |
+| Entity | `PhysicalAddress` | Represents customer address |
 
-![verify-flow-customer.png.png](src/main/resources/static/verify-flow-customer.png)
 
-### JPA relationship
 
-![JPA_relationship.png.png](src/main/resources/static/JPA_relationship.png)
-
-### DTO to mapper
-
-![DTO-to-Mapper.png.png](src/main/resources/static/DTO-to-Mapper.png)
