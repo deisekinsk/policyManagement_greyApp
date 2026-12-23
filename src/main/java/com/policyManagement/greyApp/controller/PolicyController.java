@@ -4,6 +4,7 @@ import com.policyManagement.greyApp.dto.PolicyRequestDTO;
 import com.policyManagement.greyApp.dto.PolicyResponseDTO;
 import com.policyManagement.greyApp.service.PolicyService;
 import lombok.RequiredArgsConstructor;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.bind.annotation.GetMapping;
 
@@ -39,5 +40,13 @@ public class PolicyController {
                   policyID,
                   policyRequestDTO
           );
+        }
+
+        @DeleteMapping("/{policyID}")
+        public ResponseEntity<Void> deletePolicy(
+                @PathVariable UUID policyID) {
+            policyService.deletePolicy(policyID);
+
+            return ResponseEntity.noContent().build();
         }
 }

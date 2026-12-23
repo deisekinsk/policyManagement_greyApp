@@ -107,4 +107,13 @@ public class PolicyService {
 
         return PolicyMapper.toDTO(updatePolicy);
     }
+
+    @Transactional
+    public void deletePolicy(UUID policyID){
+        Policy policy = policyRepository.findById(policyID)
+                .orElseThrow(()-> new IllegalArgumentException(
+                        "Policy not found | 404 error Not found" + policyID
+                ));
+        policyRepository.delete(policy);
+    }
 }
