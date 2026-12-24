@@ -31,6 +31,30 @@ public class PolicyController {
             return policyService.getAllPolicies();
         }
 
+
+    /**
+     * Retrieves a policy by its unique identifier.
+     *
+     * <p>Endpoint: GET /policies/{policyID}</p>
+     *
+     * <p>Manually tested HTTP responses:</p>
+     * <ul>
+     *     <li>200 OK - Existing policy UUID.</li>
+     *     <li>404 Not Found - Valid but nonexistent UUID.</li>
+     *     <li>400 Bad Request - Invalid UUID format.</li>
+     * </ul>
+     *
+     * @param policyID the unique identifier of the policy
+     * @return the policy data wrapped in an HTTP response
+     */
+
+    @GetMapping("/{policyID}")
+    public ResponseEntity<PolicyResponseDTO> getPolicyById(
+            @PathVariable("policyID") UUID policyID
+    ) {
+        return ResponseEntity.ok(policyService.getPolicyById(policyID));
+    }
+
         @PutMapping("/{policyID}")
         public PolicyResponseDTO updatePolicy(
                 @PathVariable UUID policyID,
@@ -49,4 +73,5 @@ public class PolicyController {
 
             return ResponseEntity.noContent().build();
         }
+
 }

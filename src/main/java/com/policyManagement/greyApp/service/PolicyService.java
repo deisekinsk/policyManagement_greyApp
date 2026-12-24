@@ -10,7 +10,10 @@ import com.policyManagement.greyApp.repository.CustomerRepository;
 import com.policyManagement.greyApp.repository.PolicyRepository;
 import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
+import org.springframework.web.server.ResponseStatusException;
+
 import java.util.List;
 import java.util.UUID;
 
@@ -61,10 +64,10 @@ public class PolicyService {
 
     public PolicyResponseDTO getPolicyById(UUID policyID){
         Policy policy = policyRepository.findById(policyID)
-        .orElseThrow(() -> new IllegalArgumentException(
-                "Policy not found | 404 erro" + policyID
-        ));
-
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.NOT_FOUND,
+                        "Policy not found: " + policyID
+                ));
         return PolicyMapper.toDTO(policy);
     }
 
